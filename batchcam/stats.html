@@ -41,7 +41,19 @@ async function load() {
   }
   h += '</table><h2>Где чаще всего ломается</h2><table><tr><th>Камера · протокол → шаг</th><th>Раз</th></tr>';
   for (const f of d.topFails) h += `<tr><td>${esc(f.where)}</td><td class="bad">${f.n}</td></tr>`;
-  h += '</table><h2>Сообщения о проблемах</h2>';
+  h += '</table><h2>Воронка подключения</h2><p class="m">Сколько проходов через мастер подключения дошли до каждого этапа, и где остановились остальные.</p>';
+  for (const f of d.funnels || []) {
+    h += `<h3>${esc(f.brand)} · ${esc(f.method)} — ${f.connected} из ${f.sessions} подключились</h3><table><tr><th>Этап</th><th>Дошли</th><th></th></tr>`;
+    for (const st of f.stages) { const p = Math.round(st.n / f.sessions * 100); h += `<tr><td>${esc(st.stage)}</td><td>${st.n}</td><td style="width:160px"><div class="bar"><i style="width:${p}%"></i></div>${p}%</td></tr>`; }
+    h += '</table><table><tr><th>Где остановились</th><th>Раз</th></tr>';
+    for (const w of f.stoppedAt) h += `<tr><td>${esc(w.where)}</td><td class="bad">${w.n}</td></tr>`;
+    h += '</table>';
+  }
+  h += '<h2>Обрывы после подключения</h2><table><tr><th>Камера · протокол</th><th>Обрывов</th><th>Держалась в среднем</th><th>Последний сбой</th></tr>';
+  for (const x of d.drops || []) h += `<tr><td><b>${esc(x.brand)}</b> ${esc(x.model)} · ${esc(x.transport)}</td><td class="bad">${x.n}</td><td>${x.avgSeconds} с</td><td>${x.last.map(l => esc(l.step) + ' ×' + l.n).join(', ')}</td></tr>`;
+  h += '</table><h2>Последние попытки подключения</h2>';
+  for (const r of d.recent || []) h += `<details><summary>${esc((r.at || '').slice(0, 16).replace('T', ' '))} — ${esc(r.brand)} · ${esc(r.method)} · <b class="${r.result === 'connected' ? 'ok' : 'bad'}">${esc(r.result)}</b> · дошли до ${esc(r.furthest)} · ${r.seconds} с · v${esc(r.app)} iOS ${esc(r.ios)}</summary><pre>${esc((r.steps || []).map(x => `${String(x.t).padStart(6)}s ${x.ok ? 'ok ' : 'ERR'} ${x.step} ${x.detail || ''}`).join('\n'))}</pre></details>`;
+  h += '<h2>Сообщения о проблемах</h2>';
   for (const r of d.reports) h += `<details><summary>${esc(r.received?.slice(0, 16).replace('T', ' '))} — ${esc(r.brand)} ${esc(r.model)} · ${esc(r.transport)}</summary><pre>${esc(r.text)}</pre></details>`;
   $('#out').innerHTML = h;
 }

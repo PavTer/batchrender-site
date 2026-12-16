@@ -41,10 +41,38 @@ export default async function handler(req, res) {
     const rows = {};
     const fails = {};
     const installs = new Set();
+    // Setup funnel (kind "setup"): how far each pass through the connection guide got, per brand + method.
+    const ORDER = ['guide.open','ble.scan','ble.found','ble.connect','ble.paired','ble.confirmed','ble.wifi_creds','qr.scanned','wifi.join',
+      'wifi.joined','wifi.wait','scan.start','scan.found','camera.found','connect.start','connect.handshake','connect.session','connected','picture','rec'];
+    const funnel = {}; const drops = {}; const recent = [];
     for (const s of stats) {
       if (!s) continue;
       installs.add(s.install);
       for (const a of s.attempts || []) {
+        if (a.kind === 'setup') {
+          const fk = `${a.brand} · ${a.method}`;
+          const f = funnel[fk] ||= { brand: a.brand, method: a.method, sessions: 0, connected: 0, stages: {}, stoppedAt: {} };
+          f.sessions++; if (a.result === 'connected') f.connected++;
+          const reached = new Set((a.steps || []).filter(x => x.ok).map(x => x.step));
+          if (a.lastCheck) reached.add(a.lastCheck);
+          const last = ORDER.indexOf(a.lastCheck);
+          ORDER.forEach((st, i) => { if (reached.has(st) || (last >= 0 && i <= last && f.stages[st] !== undefined)) f.stages[st] = (f.stages[st] || 0) + (reached.has(st) ? 1 : 0); });
+          if (a.result !== 'connected') {
+            const lastFail = (a.steps || []).filter(x => !x.ok).map(x => x.step).pop();
+            const where = (a.lastCheck || '?') + (lastFail ? ' ✗ ' + lastFail : '');
+            f.stoppedAt[where] = (f.stoppedAt[where] || 0) + 1;
+          }
+          if (recent.length < 40) recent.push({ at: a.started, brand: a.brand, method: a.method, result: a.result, furthest: a.lastCheck, seconds: a.seconds, app: s.app, ios: s.ios, steps: a.steps });
+          continue;
+        }
+        if (a.kind === 'drop') {
+          const dk = [a.brand, a.model, a.transport].join(' · ');
+          const d = drops[dk] ||= { brand: a.brand, model: a.model, transport: a.transport, n: 0, seconds: 0, last: {} };
+          d.n++; d.seconds += a.seconds || 0;
+          const st = (a.steps || []).filter(x => !x.ok).map(x => x.step).pop() || a.lastCheck || '?';
+          d.last[st] = (d.last[st] || 0) + 1;
+          continue;
+        }
         const k = [a.brand, a.model, a.transport].join(' · ');
         const r = rows[k] ||= { brand: a.brand, model: a.model, transport: a.transport, method: a.method, ok: 0, fail: 0, abandoned: 0, seconds: 0, ios: {}, app: {} };
         r[a.result === 'ok' ? 'ok' : a.result === 'fail' ? 'fail' : 'abandoned']++;
@@ -60,7 +88,12 @@ export default async function handler(req, res) {
     const table = Object.values(rows).map(r => ({ ...r, avgSeconds: r.ok ? Math.round(r.seconds / r.ok * 10) / 10 : null }))
       .sort((a, b) => (b.ok + b.fail) - (a.ok + a.fail));
     const topFails = Object.entries(fails).sort((a, b) => b[1] - a[1]).slice(0, 50).map(([k, n]) => ({ where: k, n }));
-    return res.status(200).json({ ok: true, days, installs: installs.size, table, topFails,
+    const funnels = Object.values(funnel).sort((a, b) => b.sessions - a.sessions)
+      .map(f => ({ ...f, stages: ORDER.filter(st => f.stages[st]).map(st => ({ stage: st, n: f.stages[st] })),
+                   stoppedAt: Object.entries(f.stoppedAt).sort((a, b) => b[1] - a[1]).slice(0, 10).map(([where, n]) => ({ where, n })) }));
+    const dropTable = Object.values(drops).sort((a, b) => b.n - a.n)
+      .map(d => ({ ...d, avgSeconds: Math.round(d.seconds / d.n), last: Object.entries(d.last).sort((a, b) => b[1] - a[1]).slice(0, 5).map(([step, n]) => ({ step, n })) }));
+    return res.status(200).json({ ok: true, days, installs: installs.size, table, topFails, funnels, drops: dropTable, recent,
       reports: reports.filter(Boolean).map(r => ({ received: r.received, brand: r.brand, model: r.model, transport: r.transport, text: r.text })) });
   }
   return res.status(405).json({ ok: false });
