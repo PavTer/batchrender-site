@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BatchCam — one iPhone, all your cameras</title>
+<meta name="description" content="BatchCam is an iPhone remote and take log for several cameras at once: Panasonic LUMIX, Sony, Canon, Nikon, DJI Osmo Action / 360, Blackmagic, Z CAM, OM System. One REC button, live view, per-take notes and export for editing.">
+<link rel="icon" type="image/png" href="/batchcam/img/favicon-64.png">
+<link rel="apple-touch-icon" href="/batchcam/img/apple-touch-icon.png">
+<meta property="og:title" content="BatchCam — one iPhone, all your cameras">
+<meta property="og:description" content="Start and stop several cameras of different brands together, watch the picture, log every take.">
+<meta property="og:image" content="https://batchrender.com/batchcam/img/icon-512.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#1a2030;--card:#252f46;--deep:#131927;--bd:rgba(255,255,255,.10);--bd2:rgba(255,255,255,.18);
+  --fg:#e3e5e8;--fg-strong:#fff;--mut:#8a93a4;--dim:#4a5268;
+  --blue:#25a5ec;--violet:#7b4fd4;--purple:#b44ae6;--rec:#ff3b30;--ok:#22d39a;--warn:#f5a623;
+  --grad:linear-gradient(135deg,#25a5ec 0%,#5b6ee0 35%,#7b4fd4 65%,#b44ae6 100%);
+  --sans:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;--mono:'IBM Plex Mono',ui-monospace,Menlo,monospace;
+}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+nav{position:sticky;top:0;z-index:10;background:rgba(19,25,39,.85);backdrop-filter:blur(14px);border-bottom:1px solid var(--bd)}
+nav .wrap{display:flex;align-items:center;gap:20px;height:64px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;color:var(--fg-strong)}
+.brand img{width:32px;height:32px;border-radius:8px}
+.brand small{font-weight:500;color:var(--mut);font-size:13px}
+.links{display:flex;gap:22px;margin-left:auto;font-size:14px}.links a{color:var(--fg)}
+.lang{display:flex;border:1px solid var(--bd2);border-radius:8px;overflow:hidden}
+.lang button{background:none;border:0;color:var(--mut);font:600 12px var(--sans);padding:6px 10px;cursor:pointer}
+.lang button.on{background:var(--card);color:#fff}
+.hero{padding:84px 0 56px;text-align:center}
+.hero img.logo{width:120px;height:120px;border-radius:28px;box-shadow:0 20px 60px rgba(123,79,212,.35)}
+h1{font-size:clamp(36px,6vw,64px);line-height:1.05;letter-spacing:-.02em;margin:28px 0 16px;color:#fff;font-weight:800}
+h1 span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:clamp(17px,2.2vw,21px);color:var(--mut);max-width:720px;margin:0 auto}
+.promo{display:inline-flex;gap:8px;align-items:center;margin-top:26px;padding:8px 16px;border-radius:999px;background:rgba(245,166,35,.14);color:#ffd18a;font-weight:600;font-size:15px}
+.cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:14px 24px;border-radius:14px;font-weight:700;font-size:16px;border:1px solid var(--bd2);color:#fff}
+.btn.primary{background:var(--grad);border:0}.btn:hover{text-decoration:none;filter:brightness(1.08)}
+.btn.off{opacity:.55;pointer-events:none}
+section{padding:64px 0;border-top:1px solid var(--bd-soft,rgba(255,255,255,.06))}
+h2{font-size:clamp(28px,4vw,40px);color:#fff;margin:0 0 10px;letter-spacing:-.01em}
+.sub{color:var(--mut);margin:0 0 32px;max-width:760px}
+.grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:20px;padding:22px}
+.card h3{margin:6px 0 8px;color:#fff;font-size:19px}.card p{margin:0;color:var(--mut);font-size:15px}
+.ico{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:rgba(37,165,236,.14);font-size:20px}
+.modes{display:grid;gap:18px;grid-template-columns:1fr 1fr}
+.modes .card{padding:0;overflow:hidden}.modes img{width:100%;display:block;aspect-ratio:16/9;object-fit:cover}
+.modes .in{padding:20px 22px}
+.pill{display:inline-block;font:700 11px var(--sans);letter-spacing:.04em;padding:3px 8px;border-radius:6px;background:var(--warn);color:#000;vertical-align:middle;margin-left:6px}
+table{width:100%;border-collapse:collapse;font-size:15px;background:var(--card);border-radius:18px;overflow:hidden}
+th,td{text-align:left;padding:14px 16px;border-bottom:1px solid var(--bd);vertical-align:top}
+th{color:var(--mut);font-weight:600;font-size:13px;text-transform:uppercase;letter-spacing:.04em;background:var(--deep)}
+td b{color:#fff}.y{color:var(--ok)}.n{color:var(--mut);font-size:13px}.soon{color:var(--warn)}
+.tbl{overflow-x:auto}
+.steps{counter-reset:s;display:grid;gap:14px}
+.steps li{list-style:none;counter-increment:s;background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:16px 18px 16px 60px;position:relative}
+.steps li:before{content:counter(s);position:absolute;left:16px;top:14px;width:30px;height:30px;border-radius:50%;background:var(--grad);color:#fff;font-weight:800;display:grid;place-items:center;font-size:14px}
+.steps{padding:0;margin:0}
+details{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:16px 20px;margin-bottom:12px}
+summary{cursor:pointer;color:#fff;font-weight:600}details p{color:var(--mut);margin:10px 0 0}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.tabs button{background:var(--card);border:1px solid var(--bd2);color:var(--fg);padding:9px 16px;border-radius:10px;font:600 14px var(--sans);cursor:pointer}
+.tabs button.on{background:#fff;color:#000}
+.guide{display:none}.guide.on{display:block}
+.note{color:var(--mut);font-size:14px;margin-top:14px}
+code{font-family:var(--mono);font-size:.9em;background:var(--deep);padding:2px 6px;border-radius:6px}
+footer{padding:40px 0 60px;color:var(--mut);font-size:14px;border-top:1px solid var(--bd)}
+footer .wrap{display:flex;gap:20px;flex-wrap:wrap}
+@media(max-width:760px){.links{display:none}.brand small{display:none}.modes{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="brand" href="/batchcam/"><img src="/batchcam/img/icon-512.png" alt=""> BatchCam <small>by BatchRender</small></a>
+  <div class="links">
+    <a href="#features" data-i="nFeatures">Features</a>
+    <a href="#cameras" data-i="nCameras">Cameras</a>
+    <a href="#guide" data-i="nGuide">Guide</a>
+    <a href="#faq">FAQ</a>
+  </div>
+  <div class="lang"><button data-l="en" class="on">EN</button><button data-l="ru">RU</button></div>
+</div></nav>
+
+<header class="hero"><div class="wrap">
+  <img class="logo" src="/batchcam/img/icon-512.png" alt="BatchCam">
+  <h1 data-i="h1">One iPhone.<br><span>All your cameras.</span></h1>
+  <p class="lead" data-i="lead">Start and stop several cameras of different brands with one button, watch the picture, and get a take log your editor can actually use.</p>
+  <div class="promo">🎁 <span data-i="promo">Everything free until 1 February 2027</span></div>
+  <div class="cta">
+    <a id="getApp" class="btn primary off" href="#"><span data-i="ctaSoon">App Store — coming soon</span></a>
+    <a class="btn" href="#guide" data-i="ctaGuide">How to connect</a>
+  </div>
+</div></header>
+
+<section id="features"><div class="wrap">
+  <h2 data-i="fH">Two ways to shoot</h2>
+  <p class="sub" data-i="fS">Single-camera and group mode are separate sessions: a camera belongs to one of them at a time and moves between them in a tap.</p>
+  <div class="modes">
+    <div class="card"><img src="/batchcam/img/home_single.jpg" alt=""><div class="in">
+      <h3 data-i="m1t">One camera</h3>
+      <p data-i="m1d">Remote with live picture over Wi‑Fi: REC/STOP, ISO, shutter, aperture, white balance as on the camera, touch to focus, peaking, zebra, false colour and LUTs.</p></div></div>
+    <div class="card"><img src="/batchcam/img/home_group.jpg" alt=""><div class="in">
+      <h3><span data-i="m2t">Camera group</span><span class="pill">PRO</span></h3>
+      <p data-i="m2d">Cameras A–D of any supported brands. One REC starts them all, every camera shows its own state, and you switch the picture between them.</p></div></div>
+  </div>
+  <div class="grid" style="margin-top:18px">
+    <div class="card"><div class="ico">🎬</div><h3 data-i="c1t">Take log</h3><p data-i="c1d">Every take is numbered with start and end time per camera, voice and text notes, and up to 15 clean frames (no overlays) across the whole take.</p></div>
+    <div class="card"><div class="ico">📤</div><h3 data-i="c2t">Export for editing</h3><p data-i="c2d">PDF with frames, Excel, Google Sheets, CSV, Markdown, HTML, JSON, TXT and EDL — straight from the shoot to your edit.</p></div>
+    <div class="card"><div class="ico">🔴</div><h3 data-i="c3t">Real state, not guesses</h3><p data-i="c3d">REC, battery, card time and temperature are shown only when the camera reports them. If the link drops during recording you see it at once.</p></div>
+    <div class="card"><div class="ico">🩺</div><h3 data-i="c5t">Connection status per camera</h3><p data-i="c5d">Every camera shows each step of its link — network, answer, permission, recording confirmation, battery, card — and what to do about the current problem.</p></div>
+    <div class="card"><div class="ico">🌍</div><h3 data-i="c6t">10 languages</h3><p data-i="c6d">English, Spanish, French, German, Portuguese, Japanese, Korean, Chinese (Simplified and Traditional), Russian — follows the iPhone's language.</p></div>
+    <div class="card"><div class="ico">📶</div><h3 data-i="c4t">No router needed</h3><p data-i="c4d">One camera: its own Wi‑Fi. A group: cameras join the iPhone's Personal Hotspot. A router helps for big multicam sets.</p></div>
+  </div>
+</div></section>
+
+<section id="cameras"><div class="wrap">
+  <h2 data-i="cH">Supported cameras</h2>
+  <p class="sub" data-i="cS">Only documented or well-understood protocols. What a camera does not report over its protocol, BatchCam does not show.</p>
+  <div class="tbl"><table>
+    <thead><tr><th data-i="tBrand">Camera</th><th data-i="tLink">Connection</th><th data-i="tWhat">What works</th></tr></thead>
+    <tbody>
+      <tr><td><b>Panasonic LUMIX</b><br><span class="n" data-i="pTested">LUMIX with Wi‑Fi remote · tested on S5 IIX</span></td><td>Wi‑Fi<br>Bluetooth</td>
+          <td data-i="pW">Wi‑Fi: live picture, REC/STOP, ISO, shutter, aperture, WB (only values the camera allows), touch AF, battery, card time. Bluetooth: REC/STOP only.</td></tr>
+      <tr><td><b>DJI</b><br><span class="n">Osmo Action 4, 5 Pro, 6, Osmo 360</span></td><td>Bluetooth</td>
+          <td data-i="dW">REC/STOP, mode, battery, card time left, overheating — DJI's open R SDK protocol. No picture: the protocol has none.</td></tr>
+      <tr><td><b>Blackmagic</b><br><span class="n">Pocket 4K / 6K, Cinema Camera 6K, PYXIS, URSA</span></td><td>Bluetooth<br>Wi‑Fi / Ethernet</td>
+          <td data-i="bW">Bluetooth: REC/STOP, ISO, shutter, aperture, white balance, timecode. Network (official REST API, firmware 8.6+): also battery and media time. No picture — Blackmagic doesn't send it over the network.</td></tr>
+      <tr><td><b>Sony</b><br><span class="n">Alpha, FX, ZV</span></td><td>Wi‑Fi<br>Bluetooth</td>
+          <td data-i="sW">Wi‑Fi (PC Remote): live picture, REC/STOP, ISO, shutter, aperture, WB from the camera's own lists, battery, card time — with Access Authentication on too (BatchCam asks for the camera's login). Older bodies (A7 III, A6000 series, RX100): Camera Remote API with picture. Bluetooth: REC/STOP confirmed by the camera.</td></tr>
+      <tr><td><b>Nikon</b><br><span class="n">Z8, Z9, Z6III, Zf, Z5II, ZR, Z6II, Z7II…</span></td><td>Wi‑Fi</td>
+          <td data-i="nW">PTP/IP: live picture, REC/STOP, ISO, shutter, aperture, WB, battery. First connection: confirm the pairing code on the camera (ZR and newer).</td></tr>
+      <tr><td><b>Z CAM</b><br><span class="n">E2 family</span></td><td>Wi‑Fi / Ethernet</td>
+          <td data-i="zW">Official HTTP API: REC/STOP, ISO, shutter, iris, WB, battery, card time; picture on models with MJPEG.</td></tr>
+      <tr><td><b>OM System / Olympus</b><br><span class="n">OM-1, OM-5, E-M1, E-M5, PEN</span></td><td>Wi‑Fi</td>
+          <td data-i="oW">Live picture, REC/STOP, ISO, shutter, aperture, WB. The camera doesn't report battery or card time over Wi‑Fi.</td></tr>
+      <tr><td><b>Canon</b><br><span class="n">EOS R, M, 90D…</span></td><td>Wi‑Fi<br>Bluetooth</td>
+          <td data-i="caW">Wi‑Fi (Camera Control API): live picture, REC/STOP, ISO, shutter, aperture, WB, battery. Bluetooth (BR‑E1 protocol): REC/STOP only — Canon does not report recording state over Bluetooth.</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note" data-i="cNote">Everything except LUMIX is built from public protocol descriptions and open projects and has not been tried on every body yet. Older Canon bodies need Canon's CCAPI activation for Wi‑Fi. DJI Osmo Pocket 3 has no public protocol yet. If a camera doesn't connect, tap “Report a problem” in its window — the connection log comes straight to us.</p>
+</div></section>
+
+<section id="guide"><div class="wrap">
+  <h2 data-i="gH">How to connect</h2>
+  <p class="sub" data-i="gS">The app shows these steps too, with a live check of what the iPhone sees.</p>
+  <div class="tabs">
+    <button class="on" data-g="lw">LUMIX · Wi‑Fi</button><button data-g="lg">LUMIX · <span data-i="grp">group</span></button>
+    <button data-g="lb">LUMIX · Bluetooth</button><button data-g="so">Sony</button><button data-g="ca">Canon</button><button data-g="dj">DJI Osmo</button><button data-g="bm">Blackmagic</button>
+  </div>
+  <div class="guide on" id="g-lw"><ol class="steps">
+    <li data-i="lw1">On the camera: Menu → Setup → Wi‑Fi → Wi‑Fi Function → New Connection → Remote Shooting & View.</li>
+    <li data-i="lw2">In BatchCam choose One camera → New camera → Panasonic → Wi‑Fi and follow the three stages; the app opens iPhone Wi‑Fi settings for you.</li>
+    <li data-i="lw3">Join the camera's network in iPhone Settings and return to BatchCam.</li>
+    <li data-i="lw4">The camera asks whether to allow “BatchCam” — choose Yes. Only once per camera.</li>
+  </ol><p class="note" data-i="lwN">Close LUMIX Sync first: the camera accepts only one app. Allow BatchCam “Local Network” access when iOS asks.</p></div>
+  <div class="guide" id="g-lg"><ol class="steps">
+    <li data-i="lg1">Turn on Personal Hotspot on the iPhone (Settings → Personal Hotspot) and keep that screen open.</li>
+    <li data-i="lg2">On each camera: Wi‑Fi → New Connection → Remote Shooting & View → Via Network → choose the iPhone's network.</li>
+    <li data-i="lg3">In BatchCam open Camera group, tap A, B, C or D → Panasonic → Wi‑Fi. Cameras on the hotspot are found automatically.</li>
+    <li data-i="lg4">Allow BatchCam on each camera. Then one REC button starts them all.</li>
+  </ol></div>
+  <div class="guide" id="g-lb"><ol class="steps">
+    <li data-i="lb1">Close LUMIX Sync / LUMIX Lab on this iPhone.</li>
+    <li data-i="lb2">On the camera: Menu → Setup → Bluetooth → On → Pairing.</li>
+    <li data-i="lb3">In BatchCam choose Panasonic → Bluetooth and tap the camera in the list.</li>
+  </ol><p class="note" data-i="lbN">Bluetooth gives REC/STOP only — no picture or settings — but reaches further and saves battery.</p></div>
+  <div class="guide" id="g-so"><ol class="steps">
+    <li data-i="so1">Wi‑Fi: on the camera, Menu → Network → PC Remote (Remote Shooting) → On. Connection: Wi‑Fi Access Point (camera joins the iPhone hotspot or a router) or Wi‑Fi Direct (iPhone joins the camera).</li>
+    <li data-i="so2">On A7 IV, FX30, FX3 and newer: set “Access Authentication” to Off.</li>
+    <li data-i="so3">In BatchCam choose Sony → Wi‑Fi → Find camera, or type the IP the camera shows.</li>
+    <li data-i="so4">Bluetooth instead: Menu → Network → Bluetooth → On, Bluetooth Remote → On, Pairing; then Sony → Bluetooth in BatchCam.</li>
+  </ol></div>
+  <div class="guide" id="g-ca"><ol class="steps">
+    <li data-i="ca1">Bluetooth (any Canon with Bluetooth): put the camera in movie mode, then Wireless → Bluetooth → Pairing → Remote. In BatchCam choose Canon → Bluetooth.</li>
+    <li data-i="ca2">Wi‑Fi (cameras with Camera Control API): Communication functions → Camera Control API → connect to the iPhone hotspot or a router.</li>
+    <li data-i="ca3">In BatchCam choose Canon → Wi‑Fi → Find camera, or type the IP shown on the CCAPI screen.</li>
+  </ol></div>
+  <div class="guide" id="g-dj"><ol class="steps">
+    <li data-i="dj1">Close DJI Mimo on this iPhone — the camera keeps only one remote.</li>
+    <li data-i="dj2">On the camera: swipe down → Settings → Wireless Connection → On.</li>
+    <li data-i="dj3">In BatchCam choose DJI and tap your camera in the list.</li>
+    <li data-i="dj4">Tap “Allow” on the camera's screen. Next time it connects without asking.</li>
+  </ol></div>
+  <div class="guide" id="g-bm"><ol class="steps">
+    <li data-i="bm1">On the camera: Menu → Setup → Bluetooth → On.</li>
+    <li data-i="bm2">In BatchCam choose Blackmagic and tap your camera in the list.</li>
+    <li data-i="bm3">The camera shows a 6-digit PIN — type it in the iPhone pairing window.</li>
+  </ol></div>
+</div></section>
+
+<section id="faq"><div class="wrap">
+  <h2>FAQ</h2>
+  <details><summary data-i="q1">How much does it cost?</summary><p data-i="a1">Everything is free until 1 February 2027. After that, one camera stays free and the camera group becomes part of BatchCam Pro.</p></details>
+  <details><summary data-i="q2">Why is there no picture from DJI or Blackmagic?</summary><p data-i="a2">Their open Bluetooth protocols carry control and status only. BatchCam shows exactly what the camera sends and never draws a fake picture.</p></details>
+  <details><summary data-i="q3">Can I mix brands in one group?</summary><p data-i="a3">Yes. Each slot (A–D) can be a different camera and brand; one REC starts all of them and each shows its own state.</p></details>
+  <details><summary data-i="q4">Does BatchCam collect my data?</summary><p data-i="a4">Takes, notes, frames and settings stay on your iPhone. No account, no ads. Anonymous connection statistics are sent only if you allow it. See the <a href="/batchcam/privacy.html">privacy policy</a>.</p></details>
+  <details><summary data-i="q5">My camera is not listed / something does not work</summary><p data-i="a5">Write to us with the camera model and firmware: <a href="mailto:support@batchrender.com">support@batchrender.com</a>. The camera menu in the app has a Diagnostics button that copies the last commands.</p></details>
+</div></section>
+
+<footer><div class="wrap">
+  <span>© 2026 BatchRender</span>
+  <a href="/" data-i="fBR">BatchRender for Mac & Windows</a>
+  <a href="/batchcam/privacy.html" data-i="fPriv">Privacy</a>
+  <a href="/batchcam/terms.html" data-i="fTerms">Terms</a>
+  <a href="/batchcam/support.html" data-i="fSup">Support</a>
+  <a href="mailto:support@batchrender.com">support@batchrender.com</a>
+</div></footer>
+
+<script>
+// Set when the public TestFlight / App Store link exists; until then the button says "coming soon".
+const APP_URL = "";
+const T = {
+ ru: {
+  nFeatures:"Возможности", nCameras:"Камеры", nGuide:"Подключение",
+  h1:"Один iPhone.<br><span>Все ваши камеры.</span>",
+  lead:"Запускайте и останавливайте несколько камер разных марок одной кнопкой, смотрите картинку и получайте журнал дублей, с которым удобно монтировать.",
+  promo:"Всё бесплатно до 1 февраля 2027", ctaSoon:"App Store — скоро", ctaGet:"Установить BatchCam", ctaGuide:"Как подключить",
+  fH:"Два режима съёмки", fS:"Одна камера и группа — отдельные сессии: камера находится в одной из них и переносится между ними в одно касание.",
+  m1t:"Одна камера", m1d:"Пульт с живой картинкой по Wi‑Fi: REC/STOP, ISO, выдержка, диафрагма, баланс белого как на камере, фокус касанием, пикинг, зебра, ложные цвета и LUT.",
+  m2t:"Группа камер", m2d:"Камеры A–D любых поддерживаемых марок. Один REC запускает все, у каждой своё состояние, картинку переключаете между камерами.",
+  c1t:"Журнал дублей", c1d:"Каждый дубль с номером, временем начала и конца по каждой камере, голосовыми и текстовыми заметками и до 15 чистых кадров (без наложений) по всей длине.",
+  c2t:"Экспорт для монтажа", c2d:"PDF с кадрами, Excel, Google Таблицы, CSV, Markdown, HTML, JSON, TXT и EDL — сразу со съёмки в монтаж.",
+  c3t:"Реальное состояние, а не догадки", c3d:"REC, батарея, время на карте и температура показываются, только если их сообщила камера. Связь пропала во время записи — вы видите это сразу.",
+  c4t:"Роутер не нужен", c4d:"Одна камера — её собственный Wi‑Fi. Группа — камеры подключаются к точке доступа iPhone. Роутер пригодится для большого мультикама.",
+  cH:"Поддерживаемые камеры", cS:"Только документированные или хорошо изученные протоколы. Чего камера не сообщает по своему протоколу, того BatchCam не показывает.",
+  tBrand:"Камера", tLink:"Связь", tWhat:"Что работает",
+  pW:"Wi‑Fi: живая картинка, REC/STOP, ISO, выдержка, диафрагма, ББ (только значения, разрешённые камерой), фокус касанием, батарея, время на карте. Bluetooth: только REC/STOP.",
+  dW:"REC/STOP, режим, батарея, остаток времени на карте, перегрев — открытый протокол DJI R SDK. Картинки нет: в протоколе её нет.",
+  soon:"В разработке",
+  sW:"Wi‑Fi (управление с ПК): живая картинка, REC/STOP, ISO, выдержка, диафрагма, ББ из списков самой камеры, батарея, время на карте — и с включённой «Проверкой подлинности доступа» (BatchCam спросит логин камеры). Старые модели (A7 III, A6000, RX100): Camera Remote API с картинкой. Bluetooth: REC/STOP с подтверждением от камеры.",
+  bW:"Bluetooth: REC/STOP, ISO, выдержка, диафрагма, баланс белого, таймкод. По сети (официальный REST API, прошивка 8.6+): ещё батарея и время на носителе. Без картинки — Blackmagic не отдаёт её по сети.",
+  nW:"PTP/IP: живая картинка, REC/STOP, ISO, выдержка, диафрагма, ББ, батарея. При первом подключении подтвердите код сопряжения на камере (ZR и новее).",
+  zW:"Официальный HTTP API: REC/STOP, ISO, выдержка, диафрагма, ББ, батарея, время на карте; картинка — на моделях с MJPEG.",
+  oW:"Живая картинка, REC/STOP, ISO, выдержка, диафрагма, ББ. Батарею и время на карте камера по Wi‑Fi не сообщает.",
+  caW:"Wi‑Fi (Camera Control API): живая картинка, REC/STOP, ISO, выдержка, диафрагма, ББ, батарея. Bluetooth (протокол BR‑E1): только REC/STOP — Canon не сообщает по Bluetooth, идёт ли запись.",
+  so1:"Wi‑Fi: на камере Меню → Сеть → Управл. с ПК (Удалённая съёмка) → вкл. Способ: точка доступа Wi‑Fi (камера в режиме модема iPhone или в роутере) или Wi‑Fi Direct (iPhone в сети камеры).",
+  so2:"На A7 IV, FX30, FX3 и новее: «Проверка подлинности доступа» → выкл.",
+  so3:"В BatchCam: Sony → Wi‑Fi → «Найти камеру» или введите IP, который показывает камера.",
+  so4:"По Bluetooth: Меню → Сеть → Bluetooth → вкл., Bluetooth пульт → вкл., Сопряжение; в BatchCam — Sony → Bluetooth.",
+  ca1:"Bluetooth (любая Canon с Bluetooth): режим видео, затем Беспроводные функции → Bluetooth → Сопряжение → Пульт ДУ. В BatchCam — Canon → Bluetooth.",
+  ca2:"Wi‑Fi (камеры с Camera Control API): Функции связи → Camera Control API → подключение к режиму модема iPhone или роутеру.",
+  ca3:"В BatchCam: Canon → Wi‑Fi → «Найти камеру» или введите IP с экрана CCAPI.", pTested:"LUMIX с Wi‑Fi-пультом · проверено на S5 IIX",
+  cNote:"Всё, кроме LUMIX, сделано по открытым описаниям протоколов и открытым проектам и проверено ещё не на всех моделях. На старых Canon для Wi‑Fi нужна активация CCAPI утилитой Canon. У DJI Osmo Pocket 3 пока нет публичного протокола. Если камера не подключается, нажмите «Сообщить о проблеме» в её окне — журнал подключения придёт прямо к нам.",
+  gH:"Как подключить", gS:"Эти шаги есть и в приложении — с живой проверкой того, что видит iPhone.", grp:"группа",
+  lw1:"На камере: Меню → Настройка → Wi‑Fi → Функция Wi‑Fi → Новое соединение → Управление со смартфона.",
+  lw2:"В BatchCam: Одна камера → Подключить новую камеру → Panasonic → Wi‑Fi и три шага; приложение само откроет настройки Wi‑Fi.",
+  lw3:"Подключитесь к сети камеры в Настройках iPhone и вернитесь в BatchCam.",
+  lw4:"Камера спросит, пустить ли «BatchCam» — выберите «Да». Один раз для каждой камеры.",
+  lwN:"Сначала закройте LUMIX Sync: камера пускает только одно приложение. Разрешите BatchCam «Локальную сеть», когда iOS спросит.",
+  lg1:"Включите режим модема на iPhone (Настройки → Режим модема) и не закрывайте этот экран.",
+  lg2:"На каждой камере: Wi‑Fi → Новое соединение → Управление со смартфона → Через сеть → сеть iPhone.",
+  lg3:"В BatchCam: Группа камер → A, B, C или D → Panasonic → Wi‑Fi. Камеры в сети iPhone находятся сами.",
+  lg4:"Разрешите BatchCam на каждой камере. Дальше одна кнопка REC запускает все.",
+  lb1:"Закройте LUMIX Sync / LUMIX Lab на этом iPhone.", lb2:"На камере: Меню → Настройка → Bluetooth → Вкл → Сопряжение.",
+  lb3:"В BatchCam: Panasonic → Bluetooth, нажмите на камеру в списке.",
+  lbN:"По Bluetooth только REC/STOP — без картинки и настроек, зато дальше и экономнее для батареи.",
+  dj1:"Закройте DJI Mimo на этом iPhone — камера держит только один пульт.", dj2:"На камере: смахните вниз → Настройки → Беспроводное подключение → вкл.",
+  dj3:"В BatchCam выберите DJI и нажмите на камеру в списке.", dj4:"Нажмите «Разрешить» на экране камеры. В следующий раз подключится без вопроса.",
+  bm1:"На камере: Меню → Настройка → Bluetooth → вкл.", bm2:"В BatchCam выберите Blackmagic и нажмите на камеру в списке.",
+  bm3:"Камера покажет PIN из 6 цифр — введите его в окне сопряжения iPhone.",
+  q1:"Сколько стоит?", a1:"До 1 февраля 2027 всё бесплатно. Потом одна камера остаётся бесплатной, а группа камер войдёт в BatchCam Pro.",
+  q2:"Почему нет картинки с DJI и Blackmagic?", a2:"Их открытые Bluetooth-протоколы передают только управление и состояние. BatchCam показывает ровно то, что прислала камера, и никогда не рисует фейковую картинку.",
+  q3:"Можно смешивать марки в группе?", a3:"Да. В каждом слоте (A–D) может быть своя камера и марка; один REC запускает все, у каждой своё состояние.",
+  fTerms:"Условия", fSup:"Поддержка",
+  q4:"BatchCam собирает мои данные?", a4:"Дубли, заметки, кадры и настройки остаются на iPhone. Ни аккаунта, ни рекламы. Анонимная статистика подключений уходит, только если вы разрешили. См. <a href=\"/batchcam/privacy.html\">политику конфиденциальности</a>.",
+  q5:"Моей камеры нет / что-то не работает", a5:"Напишите модель камеры и прошивку: <a href=\"mailto:support@batchrender.com\">support@batchrender.com</a>. В меню камеры в приложении есть кнопка «Диагностика» — она копирует последние команды.",
+  c5t:"Статус связи каждой камеры", c5d:"У каждой камеры видно каждый шаг связи — сеть, ответ, разрешение, подтверждение записи, батарея, карта — и что сделать с текущей проблемой.",
+  c6t:"10 языков", c6d:"Английский, испанский, французский, немецкий, португальский, японский, корейский, китайский (упрощённый и традиционный), русский — по языку iPhone.",
+  fBR:"BatchRender для Mac и Windows", fPriv:"Конфиденциальность"
+ }
+};
+const EN = {};
+document.querySelectorAll('[data-i]').forEach(e => EN[e.dataset.i] = e.innerHTML);
+function setLang(l){
+  const d = l === 'ru' ? T.ru : EN;
+  document.querySelectorAll('[data-i]').forEach(e => { const v = d[e.dataset.i] ?? EN[e.dataset.i]; if (v !== undefined) e.innerHTML = v; });
+  document.documentElement.lang = l;
+  document.querySelectorAll('.lang button').forEach(b => b.classList.toggle('on', b.dataset.l === l));
+  const g = document.getElementById('getApp');
+  if (APP_URL) { g.href = APP_URL; g.classList.remove('off'); g.querySelector('span').innerHTML = l === 'ru' ? T.ru.ctaGet : 'Get BatchCam'; }
+  try { localStorage.setItem('bc-lang', l); } catch (e) {}
+}
+document.querySelectorAll('.lang button').forEach(b => b.onclick = () => setLang(b.dataset.l));
+document.querySelectorAll('.tabs button').forEach(b => b.onclick = () => {
+  document.querySelectorAll('.tabs button').forEach(x => x.classList.toggle('on', x === b));
+  document.querySelectorAll('.guide').forEach(x => x.classList.toggle('on', x.id === 'g-' + b.dataset.g));
+});
+let start = 'en';
+try { start = localStorage.getItem('bc-lang') || ((navigator.language || '').startsWith('ru') ? 'ru' : 'en'); } catch (e) {}
+setLang(start);
+</script>
+</body>
+</html>

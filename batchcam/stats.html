@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>BatchCam — статистика подключений</title><link rel="icon" type="image/png" href="/batchcam/img/favicon-64.png">
+<style>
+body{margin:0;background:#1a2030;color:#e3e5e8;font:15px/1.5 -apple-system,BlinkMacSystemFont,'Inter',sans-serif}
+.w{max-width:1100px;margin:0 auto;padding:32px 20px 80px}h1{color:#fff;font-size:28px;margin:0 0 6px}h2{color:#fff;font-size:19px;margin:30px 0 10px}
+.m{color:#8a93a4}input,select,button{font:inherit;background:#242c3e;color:#fff;border:1px solid #3a4560;border-radius:8px;padding:8px 10px}
+button{background:#25a5ec;border:0;font-weight:600;cursor:pointer}table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:7px 8px;border-bottom:1px solid rgba(255,255,255,.08)}th{color:#8a93a4;font-weight:600}
+.ok{color:#3ecf72}.bad{color:#ff5a52}.bar{height:6px;border-radius:3px;background:#ff5a52;overflow:hidden}.bar i{display:block;height:100%;background:#3ecf72}
+pre{white-space:pre-wrap;background:#121826;border-radius:10px;padding:12px;font-size:12px;max-height:360px;overflow:auto}
+details{background:#202838;border-radius:10px;padding:10px 12px;margin:8px 0}summary{cursor:pointer;font-weight:600}
+.cards{display:flex;gap:12px;flex-wrap:wrap}.card{background:#202838;border-radius:12px;padding:14px 18px;min-width:150px}.card b{font-size:26px;color:#fff;display:block}
+</style></head><body><div class="w">
+<h1>BatchCam — статистика подключений</h1>
+<p class="m">Анонимные попытки подключения камер и сообщения о проблемах. Страница закрыта ключом.</p>
+<p><input id="key" type="password" placeholder="Ключ (BATCHCAM_ADMIN_KEY)" size="30">
+<select id="days"><option>7</option><option selected>30</option><option>90</option></select> дней
+<button id="go">Показать</button></p>
+<div id="out"></div>
+</div>
+<script>
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+try { $('#key').value = localStorage.getItem('bckey') || ''; } catch {}
+async function load() {
+  const key = $('#key').value.trim(); try { localStorage.setItem('bckey', key); } catch {}
+  $('#out').innerHTML = '<p class="m">Загружаю…</p>';
+  const r = await fetch(`/api/batchcam?key=${encodeURIComponent(key)}&days=${$('#days').value}`);
+  if (!r.ok) { $('#out').innerHTML = `<p class="bad">Ошибка ${r.status}${r.status === 401 ? ' — неверный ключ' : ''}</p>`; return; }
+  const d = await r.json();
+  const tot = d.table.reduce((a, x) => ({ ok: a.ok + x.ok, fail: a.fail + x.fail }), { ok: 0, fail: 0 });
+  let h = `<div class="cards"><div class="card"><b>${d.installs}</b>установок</div><div class="card"><b class="ok">${tot.ok}</b>успешных подключений</div>
+    <div class="card"><b class="bad">${tot.fail}</b>неудачных</div><div class="card"><b>${d.reports.length}</b>сообщений</div></div>`;
+  h += '<h2>По камерам и протоколам</h2><table><tr><th>Камера</th><th>Протокол</th><th>Успех</th><th>Сбой</th><th>Бросили</th><th></th><th>Среднее время</th></tr>';
+  for (const x of d.table) {
+    const n = x.ok + x.fail, p = n ? Math.round(x.ok / n * 100) : 0;
+    h += `<tr><td><b>${esc(x.brand)}</b> ${esc(x.model)}</td><td>${esc(x.transport)}</td><td class="ok">${x.ok}</td><td class="bad">${x.fail}</td><td>${x.abandoned}</td>
+      <td style="width:120px"><div class="bar"><i style="width:${p}%"></i></div>${p}%</td><td>${x.avgSeconds ?? '—'} с</td></tr>`;
+  }
+  h += '</table><h2>Где чаще всего ломается</h2><table><tr><th>Камера · протокол → шаг</th><th>Раз</th></tr>';
+  for (const f of d.topFails) h += `<tr><td>${esc(f.where)}</td><td class="bad">${f.n}</td></tr>`;
+  h += '</table><h2>Сообщения о проблемах</h2>';
+  for (const r of d.reports) h += `<details><summary>${esc(r.received?.slice(0, 16).replace('T', ' '))} — ${esc(r.brand)} ${esc(r.model)} · ${esc(r.transport)}</summary><pre>${esc(r.text)}</pre></details>`;
+  $('#out').innerHTML = h;
+}
+$('#go').onclick = load;
+if ($('#key').value) load();
+</script></body></html>
