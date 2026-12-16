@@ -38,6 +38,12 @@ export default async function handler(req, res) {
       }));
     };
     const [stats, reports] = await Promise.all([read('batchcam/stats/', 800), read('batchcam/reports/', 100)]);
+    if (req.query.raw) {      // newest attempts with their full step logs, for debugging one device
+      const out = [];
+      for (const st of stats) { if (!st) continue; for (const a of st.attempts || []) out.push({ app: st.app, ios: st.ios, received: st.received, ...a }); }
+      out.sort((a, b) => String(b.started).localeCompare(String(a.started)));
+      return res.status(200).json({ ok: true, attempts: out.slice(0, Number(req.query.raw) || 20) });
+    }
     const rows = {};
     const fails = {};
     const installs = new Set();
