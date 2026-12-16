@@ -5,7 +5,7 @@
 import { put, list, get } from '@vercel/blob';
 import { randomUUID } from 'node:crypto';
 
-const MAX = 400_000;
+const MAX = 3_000_000;   // a forced send carries the last hour of the connection journal
 
 export default async function handler(req, res) {
   res.setHeader('Cache-Control', 'no-store');
@@ -59,6 +59,7 @@ export default async function handler(req, res) {
       if (!s) continue;
       installs.add(s.install);
       for (const a of s.attempts || []) {
+        if (a.kind === 'journal') continue;      // full log sent from Settings: read it with ?raw=N, not counted
         if (a.kind === 'setup') {
           const fk = `${a.brand} · ${a.method}`;
           const f = funnel[fk] ||= { brand: a.brand, method: a.method, sessions: 0, connected: 0, stages: {}, stoppedAt: {} };
