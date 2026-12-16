@@ -37,7 +37,11 @@ export default async function handler(req, res) {
         catch { return null; }
       }));
     };
-    const [stats, reports] = await Promise.all([read('batchcam/stats/', 800), read('batchcam/reports/', 100)]);
+    const [stats0, reports] = await Promise.all([read('batchcam/stats/', 800), read('batchcam/reports/', 100)]);
+    // In-progress setups are sent again under the same id: keep only the newest copy of each attempt.
+    const seen = new Set();
+    const stats = stats0.filter(Boolean).sort((a, b) => String(b.received).localeCompare(String(a.received)))
+      .map(s => ({ ...s, attempts: (s.attempts || []).filter(a => !a.id || (seen.has(a.id) ? false : (seen.add(a.id), true))) }));
     if (req.query.raw) {      // newest attempts with their full step logs, for debugging one device
       const out = [];
       for (const st of stats) { if (!st) continue; for (const a of st.attempts || []) out.push({ app: st.app, ios: st.ios, received: st.received, ...a }); }
