@@ -1,8 +1,8 @@
 // BatchCam connection statistics and problem reports.
 // POST /api/batchcam  — from the app: {attempts:[…], scans:[…]} or {kind:"report", text, …}
 // GET  /api/batchcam?key=<BATCHCAM_ADMIN_KEY>  — aggregated statistics + latest reports (for /batchcam/stats.html)
-// Storage: Vercel Blob (env BLOB_READ_WRITE_TOKEN, created by connecting a Blob store to the project).
-import { put, list } from '@vercel/blob';
+// Storage: private Vercel Blob store "batchcam-stats" connected to the project (OIDC: BLOB_STORE_ID + VERCEL_OIDC_TOKEN).
+import { put, list, get } from '@vercel/blob';
 import { randomUUID } from 'node:crypto';
 
 const MAX = 400_000;
@@ -17,7 +17,7 @@ export default async function handler(req, res) {
     if (kind === 'stats' && !Array.isArray(body.attempts)) return res.status(400).json({ ok: false });
     const day = new Date().toISOString().slice(0, 10);
     await put(`batchcam/${kind}/${day}/${randomUUID()}.json`, JSON.stringify({ ...body, received: new Date().toISOString() }),
-      { access: 'public', contentType: 'application/json', addRandomSuffix: false });
+      { access: 'private', contentType: 'application/json', addRandomSuffix: false });
     return res.status(200).json({ ok: true });
   }
   if (req.method === 'GET') {
@@ -32,7 +32,10 @@ export default async function handler(req, res) {
       } while (cursor && out.length < 5000);
       const recent = out.filter(b => b.pathname.split('/')[2] >= since)
         .sort((a, b) => b.uploadedAt - a.uploadedAt).slice(0, limit);
-      return Promise.all(recent.map(b => fetch(b.url).then(r => r.json()).catch(() => null)));
+      return Promise.all(recent.map(async b => {
+        try { const r = await get(b.pathname, { access: 'private' }); return r?.stream ? JSON.parse(await new Response(r.stream).text()) : null; }
+        catch { return null; }
+      }));
     };
     const [stats, reports] = await Promise.all([read('batchcam/stats/', 800), read('batchcam/reports/', 100)]);
     const rows = {};
