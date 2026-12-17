@@ -14,7 +14,10 @@ a{color:#25a5ec}.m{color:#8a93a4}li{margin:6px 0}hr{border:0;border-top:1px soli
 <li><b>Local Network permission.</b> iPhone Settings → BatchCam → Local Network must be on.</li>
 <li><b>Sony with Access Authentication.</b> BatchCam asks for the user and password the camera shows under Network → Access Authen. Settings → Access Authen. Info.</li>
 <li><b>Nikon.</b> The first time, confirm the pairing code on the camera (ZR and newer). A Nikon won’t connect while it is recording.</li>
-<li><b>Canon over Wi‑Fi</b> needs Camera Control API (CCAPI); older bodies need Canon’s activation first.</li>
+<li><b>Canon (EOS R and others with “Connect to smartphone”).</b> On the camera choose Wireless → Connect to smartphone. BatchCam finds it over Bluetooth, asks it to turn on its Wi‑Fi and joins that network itself — no router and no Personal Hotspot needed. The first time, allow the pairing on the iPhone. After that the camera reconnects with one tap, even after it was switched off. If the camera says it no longer knows this iPhone: iPhone Settings → Bluetooth → the camera → Forget This Device, then connect again. Bodies with Camera Control API (CCAPI) also work over a router.</li>
+<li><b>DJI Osmo.</b> Close DJI Mimo. BatchCam recognises the camera's protocol by itself: newer Osmo Action / Osmo 360 use DJI's open protocol, older Osmo cameras the older one. The first time, tap Allow on the camera's screen. Recording control works on the models DJI's protocols support; on the first-generation Osmo Action it does not yet.</li>
+<li><b>Not sure which camera or which way?</b> Tap “Find camera automatically” in the camera list: BatchCam searches Bluetooth and Wi‑Fi and connects each camera it recognises the right way.</li>
+<li><b>Logs for us.</b> “About” → “Send logs now” sends the connection log of the last hour straight away. Without internet (on a camera's Wi‑Fi) it offers to share the log as text.</li>
 <li><b>Blackmagic over the network</b> needs network access on in Blackmagic Camera Setup and firmware 8.6+.</li></ul>
 <h2>Try without a camera</h2><p>Choose <b>Demo</b> in the camera list: a demo camera shows a test picture labelled DEMO so you can try recording, the grid and the take log.</p>
 <h2>Privacy and terms</h2><p><a href="/batchcam/privacy.html">Privacy Policy</a> · <a href="/batchcam/terms.html">Terms of Use</a></p>
@@ -27,7 +30,10 @@ a{color:#25a5ec}.m{color:#8a93a4}li{margin:6px 0}hr{border:0;border-top:1px soli
 <li><b>Локальная сеть.</b> Настройки iPhone → BatchCam → Локальная сеть — включено.</li>
 <li><b>Sony с проверкой подлинности.</b> BatchCam спросит логин и пароль с экрана камеры: Сеть → Проверка подлинности доступа → Инфо.</li>
 <li><b>Nikon.</b> В первый раз подтвердите код сопряжения на камере (ZR и новее). Во время записи Nikon не подключается.</li>
-<li><b>Canon по Wi‑Fi</b> — нужен Camera Control API (CCAPI); на старых моделях его сначала активируют утилитой Canon.</li>
+<li><b>Canon (EOS R и другие с «Подключить к смартфону»).</b> На камере: Беспроводные функции → Подключить к смартфону. BatchCam находит камеру по Bluetooth, просит её включить Wi‑Fi и сам входит в её сеть — роутер и режим модема не нужны. В первый раз разрешите сопряжение на iPhone. Дальше камера подключается одним нажатием, даже после выключения. Если камера пишет, что не знает этот iPhone: Настройки iPhone → Bluetooth → камера → «Забыть это устройство», затем подключите заново. Камеры с Camera Control API (CCAPI) работают и через роутер.</li>
+<li><b>DJI Osmo.</b> Закройте DJI Mimo. Протокол камеры BatchCam определяет сам: новые Osmo Action / Osmo 360 — открытый протокол DJI, старые Osmo — прежний. В первый раз нажмите «Разрешить» на экране камеры. Управление записью работает на моделях, которые поддерживают протоколы DJI; на Osmo Action первого поколения пока нет.</li>
+<li><b>Не знаете, какая камера и как подключать?</b> Нажмите «Найти камеру автоматически» в списке камер: BatchCam ищет по Bluetooth и Wi‑Fi и подключает каждую опознанную камеру правильным способом.</li>
+<li><b>Логи для нас.</b> «О приложении» → «Отправить логи сейчас» сразу отправляет журнал связи за последний час. Без интернета (в сети камеры) предлагает поделиться журналом текстом.</li>
 <li><b>Blackmagic по сети</b> — включите сетевой доступ в Blackmagic Camera Setup, прошивка 8.6+.</li></ul>
 <h2>Попробовать без камеры</h2><p>Выберите <b>Demo</b> в списке камер: демо-камера показывает тестовую картинку с надписью DEMO.</p>
 <h2>Документы</h2><p><a href="/batchcam/privacy.html">Политика конфиденциальности</a> · <a href="/batchcam/terms.html">Условия использования</a></p>
