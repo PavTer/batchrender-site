@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BatchCam — サポート</title><link rel="icon" type="image/png" href="/batchcam/img/favicon-64.png">
+<style>body{margin:0;background:#1a2030;color:#e3e5e8;font:16px/1.65 -apple-system,BlinkMacSystemFont,'Inter',sans-serif}
+.w{max-width:760px;margin:0 auto;padding:48px 24px 80px}h1{color:#fff;font-size:34px;margin:0 0 4px}h2{color:#fff;font-size:21px;margin:34px 0 8px}
+a{color:#25a5ec}.m{color:#8a93a4}li{margin:6px 0}hr{border:0;border-top:1px solid rgba(255,255,255,.12);margin:48px 0}.langs{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:13px;margin:0 0 20px}.langs a{color:#8a93a4;text-decoration:none}.langs a.on{color:#fff;font-weight:600}.tn{font-size:13px;color:#8a93a4;border-left:2px solid rgba(255,255,255,.18);padding-left:10px}</style><link rel="alternate" hreflang="en" href="https://batchrender.com/batchcam/support.html"></head>
+<body><div class="w">
+<p><a href="/batchcam/?lang=ja">← BatchCam</a></p>
+<nav class="langs"><a href="/batchcam/support.html" hreflang="en">English</a><a href="/batchcam/es/support.html" hreflang="es">Español</a><a href="/batchcam/fr/support.html" hreflang="fr">Français</a><a href="/batchcam/de/support.html" hreflang="de">Deutsch</a><a href="/batchcam/pt/support.html" hreflang="pt">Português</a><a href="/batchcam/ja/support.html" hreflang="ja" class="on">日本語</a><a href="/batchcam/ko/support.html" hreflang="ko">한국어</a><a href="/batchcam/zh-hans/support.html" hreflang="zh-Hans">简体中文</a><a href="/batchcam/zh-hant/support.html" hreflang="zh-Hant">繁體中文</a><a href="/batchcam/support.html#ru" hreflang="ru">Русский</a></nav>
+<p class="tn">これは翻訳です。内容に相違がある場合は<a href="/batchcam/support.html">英語版</a>が優先します。</p>
+<h1>BatchCam サポート</h1><p class="m">カメラの接続、録画、テイクログに関するヘルプ。</p>
+<h2>お問い合わせ</h2><p>メール <a href="mailto:support@batchrender.com">support@batchrender.com</a>。カメラがつながらないときは、アプリでそのカメラの画面を開き、<b>「問題を報告」</b>をタップしてください。接続ログがあなたのコメントとともに届き、どこで止まったかを正確に確認できます。カメラの機種とファームウェアもお知らせください。</p>
+<h2>カメラがつながらない</h2><ul>
+<li><b>リモートは一度に1つ。</b>多くのカメラはリモートを1つしか受け付けません。すべてのスマートフォンでメーカーのアプリ（LUMIX Sync/Lab、Creators’ App、Imaging Edge、SnapBridge、Camera Connect、DJI Mimo、OM Image Share、Z CAM アプリ）を閉じてください。</li>
+<li><b>同じネットワーク。</b>カメラ1台ならカメラ自身の Wi‑Fi に接続します。複数台なら、すべてのカメラと iPhone を同じルーター、または iPhone のインターネット共有に接続します。ルーターがクライアント同士を隔離していないことを確認してください。</li>
+<li><b>ローカルネットワークの許可。</b>iPhone の設定 → BatchCam → ローカルネットワーク をオンにしてください。</li>
+<li><b>Access Authentication が有効な Sony。</b>BatchCam は、カメラの Network → Access Authen. Settings → Access Authen. Info に表示されるユーザー名とパスワードを尋ねます。</li>
+<li><b>Nikon。</b>初回はカメラでペアリングコードを確認してください（ZR 以降）。Nikon は録画中は接続できません。</li>
+<li><b>Canon（EOS R など「Connect to smartphone」対応機）。</b>カメラで Wireless → Connect to smartphone を選びます。BatchCam が Bluetooth でカメラを見つけ、Wi‑Fi をオンにするよう指示し、そのネットワークに自動で接続します — ルーターもインターネット共有も不要です。初回は iPhone でペアリングを許可してください。以後は、電源を切った後でもタップひとつで再接続します。カメラがこの iPhone を認識しなくなったと表示した場合は、iPhone の設定 → Bluetooth → カメラ → このデバイスの登録を解除 を行い、もう一度接続してください。Camera Control API（CCAPI）対応機はルーター経由でも使えます。</li>
+<li><b>DJI Osmo。</b>DJI Mimo を閉じてください。BatchCam はカメラのプロトコルを自動で判別します：新しい Osmo Action / Osmo 360 は DJI の公開プロトコル、古い Osmo はそれ以前のプロトコルを使います。初回はカメラの画面で Allow をタップしてください。録画操作は DJI のプロトコルが対応する機種で動作します。初代 Osmo Action ではまだ動作しません。</li>
+<li><b>どのカメラか、どの方法かわからない？</b>カメラ一覧で「カメラを自動で探す」をタップしてください。BatchCam が Bluetooth と Wi‑Fi を探し、認識したカメラをそれぞれ正しい方法で接続します。</li>
+<li><b>当方へのログ送信。</b>「このアプリについて」→「今すぐログを送信」で、直近1時間の接続ログをすぐに送信します。インターネットがない場合（カメラの Wi‑Fi に接続中など）は、ログをテキストとして共有することを提案します。</li>
+<li><b>ネットワーク経由の Blackmagic</b> には、Blackmagic Camera Setup でネットワークアクセスをオンにし、ファームウェア 8.6 以降が必要です。</li></ul>
+<h2>カメラなしで試す</h2><p>カメラ一覧で <b>Demo</b> を選んでください。デモカメラが DEMO と表示されたテスト映像を映し、録画、グリッド、テイクログを試せます。</p>
+<h2>プライバシーと利用規約</h2><p><a href="/batchcam/ja/privacy.html">プライバシーポリシー</a> · <a href="/batchcam/ja/terms.html">利用規約</a></p>
+</div></body></html>

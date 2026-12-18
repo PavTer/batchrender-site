@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BatchCam — Support</title><link rel="icon" type="image/png" href="/batchcam/img/favicon-64.png">
+<style>body{margin:0;background:#1a2030;color:#e3e5e8;font:16px/1.65 -apple-system,BlinkMacSystemFont,'Inter',sans-serif}
+.w{max-width:760px;margin:0 auto;padding:48px 24px 80px}h1{color:#fff;font-size:34px;margin:0 0 4px}h2{color:#fff;font-size:21px;margin:34px 0 8px}
+a{color:#25a5ec}.m{color:#8a93a4}li{margin:6px 0}hr{border:0;border-top:1px solid rgba(255,255,255,.12);margin:48px 0}.langs{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:13px;margin:0 0 20px}.langs a{color:#8a93a4;text-decoration:none}.langs a.on{color:#fff;font-weight:600}.tn{font-size:13px;color:#8a93a4;border-left:2px solid rgba(255,255,255,.18);padding-left:10px}</style><link rel="alternate" hreflang="en" href="https://batchrender.com/batchcam/support.html"></head>
+<body><div class="w">
+<p><a href="/batchcam/?lang=de">← BatchCam</a></p>
+<nav class="langs"><a href="/batchcam/support.html" hreflang="en">English</a><a href="/batchcam/es/support.html" hreflang="es">Español</a><a href="/batchcam/fr/support.html" hreflang="fr">Français</a><a href="/batchcam/de/support.html" hreflang="de" class="on">Deutsch</a><a href="/batchcam/pt/support.html" hreflang="pt">Português</a><a href="/batchcam/ja/support.html" hreflang="ja">日本語</a><a href="/batchcam/ko/support.html" hreflang="ko">한국어</a><a href="/batchcam/zh-hans/support.html" hreflang="zh-Hans">简体中文</a><a href="/batchcam/zh-hant/support.html" hreflang="zh-Hant">繁體中文</a><a href="/batchcam/support.html#ru" hreflang="ru">Русский</a></nav>
+<p class="tn">Dies ist eine Übersetzung. Bei Abweichungen gilt die <a href="/batchcam/support.html">englische Fassung</a>.</p>
+<h1>BatchCam Support</h1><p class="m">Hilfe zum Verbinden von Kameras, zur Aufnahme und zum Take-Protokoll.</p>
+<h2>Kontakt</h2><p>E-Mail <a href="mailto:support@batchrender.com">support@batchrender.com</a>. Verbindet sich eine Kamera nicht, öffne ihr Fenster in der App und tippe auf <b>„Problem melden“</b> — das Verbindungsprotokoll kommt mit deinem Kommentar zu uns, und wir sehen genau, wo es hängen geblieben ist. Bitte gib Kameramodell und Firmware an.</p>
+<h2>Eine Kamera verbindet sich nicht</h2><ul>
+<li><b>Immer nur eine Fernbedienung.</b> Die meisten Kameras akzeptieren nur eine Fernbedienung. Schließe die App des Herstellers (LUMIX Sync/Lab, Creators’ App, Imaging Edge, SnapBridge, Camera Connect, DJI Mimo, OM Image Share, Z CAM-App) auf jedem Telefon.</li>
+<li><b>Dasselbe Netzwerk.</b> Für eine Kamera: Verbinde dich mit dem eigenen WLAN der Kamera. Für mehrere Kameras: Bringe alle Kameras und das iPhone in einen Router oder in den persönlichen Hotspot des iPhones. Der Router darf die Clients nicht voneinander isolieren.</li>
+<li><b>Berechtigung „Lokales Netzwerk“.</b> iPhone-Einstellungen → BatchCam → Lokales Netzwerk muss eingeschaltet sein.</li>
+<li><b>Sony mit Access Authentication.</b> BatchCam fragt nach Benutzername und Passwort, die die Kamera unter Network → Access Authen. Settings → Access Authen. Info anzeigt.</li>
+<li><b>Nikon.</b> Bestätige beim ersten Mal den Kopplungscode an der Kamera (ZR und neuer). Eine Nikon verbindet sich nicht, während sie aufnimmt.</li>
+<li><b>Canon (EOS R und andere mit „Connect to smartphone“).</b> Wähle an der Kamera Wireless → Connect to smartphone. BatchCam findet sie über Bluetooth, bittet sie, ihr WLAN einzuschalten, und verbindet sich selbst mit diesem Netzwerk — kein Router und kein persönlicher Hotspot nötig. Erlaube beim ersten Mal die Kopplung auf dem iPhone. Danach verbindet sich die Kamera mit einem Tipp wieder, auch nachdem sie ausgeschaltet war. Sagt die Kamera, dass sie dieses iPhone nicht mehr kennt: iPhone-Einstellungen → Bluetooth → die Kamera → Dieses Gerät ignorieren, dann neu verbinden. Modelle mit Camera Control API (CCAPI) funktionieren auch über einen Router.</li>
+<li><b>DJI Osmo.</b> Schließe DJI Mimo. BatchCam erkennt das Protokoll der Kamera selbst: Neuere Osmo Action / Osmo 360 nutzen DJIs offenes Protokoll, ältere Osmo-Kameras das ältere. Tippe beim ersten Mal auf dem Kamerabildschirm auf Allow. Die Aufnahmesteuerung funktioniert bei den Modellen, die DJIs Protokolle unterstützen; bei der Osmo Action der ersten Generation noch nicht.</li>
+<li><b>Unsicher, welche Kamera oder welcher Weg?</b> Tippe in der Kameraliste auf „Kamera automatisch finden“: BatchCam sucht über Bluetooth und WLAN und verbindet jede erkannte Kamera auf dem richtigen Weg.</li>
+<li><b>Protokolle für uns.</b> „Über“ → „Protokolle jetzt senden“ sendet sofort das Verbindungsprotokoll der letzten Stunde. Ohne Internet (im WLAN einer Kamera) bietet die App an, das Protokoll als Text zu teilen.</li>
+<li><b>Blackmagic über das Netzwerk</b> braucht eingeschalteten Netzwerkzugriff in Blackmagic Camera Setup und Firmware 8.6+.</li></ul>
+<h2>Ohne Kamera ausprobieren</h2><p>Wähle <b>Demo</b> in der Kameraliste: Eine Demo-Kamera zeigt ein mit DEMO gekennzeichnetes Testbild, damit du Aufnahme, Raster und Take-Protokoll ausprobieren kannst.</p>
+<h2>Datenschutz und Bedingungen</h2><p><a href="/batchcam/de/privacy.html">Datenschutzerklärung</a> · <a href="/batchcam/de/terms.html">Nutzungsbedingungen</a></p>
+</div></body></html>
